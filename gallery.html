@@ -97,27 +97,39 @@
 
     // Fade-in on scroll
     const fadeElems = document.querySelectorAll(".fade-in");
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting) entry.target.classList.add("show");
-      });
-    }, {threshold:0.2});
-    fadeElems.forEach(el => observer.observe(el));
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) entry.target.classList.add("show");
+        });
+      }, {threshold:0.2});
+      fadeElems.forEach(el => observer.observe(el));
+    } else {
+      fadeElems.forEach(el => el.classList.add("show"));
+    }
 
     // Lazy loading
     document.addEventListener("DOMContentLoaded", function() {
       const lazyImages = document.querySelectorAll('img.lazy');
-      const imgObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if(entry.isIntersecting) {
-            const img = entry.target;
-            img.src = img.dataset.src;
-            img.classList.remove('lazy');
-            imgObserver.unobserve(img);
-          }
+      if ("IntersectionObserver" in window) {
+        const imgObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting) {
+              const img = entry.target;
+              img.src = img.dataset.src;
+              img.classList.remove('lazy');
+              imgObserver.unobserve(img);
+            }
+          });
         });
-      });
-      lazyImages.forEach(img => imgObserver.observe(img));
+        lazyImages.forEach(img => imgObserver.observe(img));
+      } else {
+        lazyImages.forEach(img => {
+          img.loading = 'lazy';
+          img.src = img.dataset.src;
+          img.classList.remove('lazy');
+        });
+      }
     });
 
     // Progressive Load More

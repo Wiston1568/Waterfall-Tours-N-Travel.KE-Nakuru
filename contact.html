@@ -57,6 +57,19 @@
       display: block;
     }
 
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+
+    .contact-actions .btn {
+      display: inline-flex;
+      align-items: center;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -107,11 +120,14 @@
             <span class="copy-text" data-phone="254105279836">254105279836</span> 
             <small>(Main Line)</small>
           </p>
+          <div class="contact-actions">
+            <a class="btn" href="tel:+254105279836">Call head office</a>
+            <a class="btn" href="https://wa.me/254105279836" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+          </div>
           <div class="social-icons">
-            <a href="https://wa.me/254105279836" target="_blank"><i class="fab fa-whatsapp"></i></a>
-            <a href="https://chat.whatsapp.com/JfwOyhSZ1dEEv4mvfPcf1L?mode=wwt" target="_blank" title="Join our WhatsApp Group"><i class="fab fa-whatsapp"></i> Group</a>
-            <a href="https://instagram.com/loup.lil" target="_blank"><i class="fab fa-instagram"></i></a>
-            <a href="https://tiktok.com/@5ive9ine359" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="https://chat.whatsapp.com/JfwOyhSZ1dEEv4mvfPcf1L?mode=wwt" target="_blank" rel="noopener noreferrer" aria-label="Join our WhatsApp group"><i class="fab fa-whatsapp"></i> Group</a>
+            <a href="https://instagram.com/loup.lil" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@5ive9ine359" target="_blank" rel="noopener noreferrer" aria-label="Visit our TikTok"><i class="fab fa-tiktok"></i></a>
           </div>
         </div>
 
@@ -121,10 +137,13 @@
           <p><i class="fas fa-phone"></i> 
             <span class="copy-text" data-phone="0713334160">0713334160</span>
           </p>
+          <div class="contact-actions">
+            <a class="btn" href="tel:+254713334160">Call team contact</a>
+          </div>
           <div class="social-icons">
-            <a href="https://wa.me/254105279836" target="_blank"><i class="fab fa-whatsapp"></i></a>
-            <a href="https://instagram.com/loup.lil" target="_blank"><i class="fab fa-instagram"></i></a>
-            <a href="https://tiktok.com/@5ive9ine359" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/254105279836" target="_blank" rel="noopener noreferrer" aria-label="Chat with Waterfall Tours on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://instagram.com/loup.lil" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@5ive9ine359" target="_blank" rel="noopener noreferrer" aria-label="Visit our TikTok"><i class="fab fa-tiktok"></i></a>
           </div>
         </div>
       </div>
@@ -143,6 +162,9 @@
             <span class="copy-text" data-phone="0105279836">0105279836</span> 
             <small><br>(For payment confirmation via call or forwarding the mpesa message either on messages or whatsapp)</small>
           </p>
+          <div class="contact-actions">
+            <a class="btn" href="tel:+254105279836">Call to confirm payment</a>
+          </div>
         </div>
       </div>
     </div>
