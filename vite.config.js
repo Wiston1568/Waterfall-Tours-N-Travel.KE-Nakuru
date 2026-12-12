@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  base: "./",
+  base: "/Waterfall-Tours-N-Travel.KE-Nakuru/",
   plugins: [tailwindcss()],
   build: {
     rollupOptions: {
