@@ -1,19 +1,2 @@
-# Waterfall Tours N Travel
-
-A responsive React and Tailwind CSS website for Waterfall Adventures N Tours in Nakuru, Kenya. The site is built with Vite as a set of static pages and deployed to GitHub Pages.
-
-## Development
-
-```sh
-npm ci
-npm run dev
-```
-
-## Production build
-
-```sh
-npm run build
-npm run preview
-```
-
-The production files are written to `dist/`. The GitHub Actions workflow builds and deploys this directory to GitHub Pages whenever changes are pushed to `main`.
+This website belongs to victor macharia of WATERFALL ADVENTURES N TOURS its a static webpage hosted by be the 1 who dev it soooo yeah
+https://wiston1568.github.io/Waterfall-Tours-N-Travel.KE-Nakuru/index.html

@@ -1,17 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore Lake Nakuru, Menengai Crater, Karuru Falls, and more beautiful destinations around Kenya's Rift Valley." />
-    <link rel="icon" type="image/png" href="./images/logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-    <title>Attractions | Waterfall Tours & Adventures</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="./src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attractions | Waterfall Tours & Adventures</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="images/logo.png" alt="Waterfall Tours Logo" class="logo-img" />
+    </div>
+    <button class="menu-toggle">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="attractions.html" class="active">Attractions</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SLIDESHOW -->
+  <section class="hero">
+    <div class="slideshow-container">
+      <div class="slide"><img src="images/waterfall-logo.png" alt="Waterfall Adventure"></div>
+      <div class="slide"><img src="images/attraction1.png" alt="Attraction 1"></div>
+      <div class="slide"><img src="images/attraction2.png" alt="Attraction 2"></div>
+      <div class="slide"><img src="images/attraction3.png" alt="Attraction 3"></div>
+    </div>
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Explore Kenya’s Hidden Gems 🌍</h1>
+      <p>Discover breathtaking landscapes and unforgettable adventures across the Rift Valley.</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <section class="intro fade-in">
+      <h2>Top Attractions to Kickstart Your Journey</h2>
+      <p>As a young and growing adventure company, we’re curating Kenya’s most scenic and thrilling destinations.</p>
+    </section>
+
+    <!-- ATTRACTIONS GRID -->
+    <section class="attractions-grid fade-in">
+      <div class="attraction-card">
+        <img src="images/lake-nakuru.jpg" alt="Lake Nakuru National Park">
+        <h3>Lake Nakuru National Park</h3>
+        <p>Home to flamingos, rhinos, and breathtaking lake views — a must-see destination.</p>
+      </div>
+
+      <div class="attraction-card">
+        <img src="images/menengai-crater.jpg" alt="Menengai Crater">
+        <h3>Menengai Crater</h3>
+        <p>Explore one of the largest volcanic craters in the world, right in Nakuru County.</p>
+      </div>
+
+      <div class="attraction-card">
+        <img src="images/karuru-falls.jpg" alt="Karuru Waterfalls">
+        <h3>Karuru Waterfalls</h3>
+        <p>A spectacular multi-tiered waterfall located deep within Aberdare National Park.</p>
+      </div>
+    </section>
+
+    <section class="coming-soon fade-in">
+      <h2>More Adventures Coming Soon</h2>
+      <p>We’re working to bring you curated tours across Kenya — from cultural experiences to extreme adventures. Stay tuned!</p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2025 Waterfall Tours & Adventures. All rights reserved.</p>
+    <p>Developed by <strong>Wiston1568</strong></p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // --- MOBILE MENU TOGGLE ---
+    const toggleBtn = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    toggleBtn.addEventListener("click", () => navLinks.classList.toggle("show"));
+
+    // --- HERO SLIDESHOW ---
+    const heroSlides = document.querySelectorAll(".hero .slide");
+    let heroIndex = 0;
+    setInterval(() => {
+      heroSlides.forEach((s,i)=> s.style.opacity = i===heroIndex?1:0);
+      heroIndex = (heroIndex + 1) % heroSlides.length;
+    }, 3500);
+
+    // --- FADE-IN ON SCROLL ---
+    const fadeElems = document.querySelectorAll(".fade-in");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, {threshold:0.2});
+    fadeElems.forEach(el => observer.observe(el));
+  });
+  </script>
+</body>
 </html>
